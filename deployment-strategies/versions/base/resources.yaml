@@ -3,9 +3,11 @@ kind: Service
 metadata:
   name: auction-api
 spec:
+  type: ClusterIP
   selector:
     app.kubernetes.io/name: auction
     app.kubernetes.io/component: api
+    app.kubernetes.io/track: versioned
   ports:
     - name: http
       port: 80
